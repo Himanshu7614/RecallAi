@@ -1,0 +1,198 @@
+{
+  "name": "ai-context-extension",
+  "displayName": "AI Context — Persistent Project Memory",
+  "description": "Automatically creates and manages structured AI context for your project. Resume any AI chat session without losing progress.",
+  "version": "1.0.0",
+  "publisher": "your-publisher-name",
+  "icon": "media/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/ai-context-extension"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other",
+    "Programming Languages",
+    "Machine Learning"
+  ],
+  "keywords": [
+    "ai",
+    "context",
+    "memory",
+    "cursor",
+    "chatgpt",
+    "copilot",
+    "productivity"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "aiContext.init",
+        "title": "AI: Init Context",
+        "category": "AI Context"
+      },
+      {
+        "command": "aiContext.saveSession",
+        "title": "AI: Save Session",
+        "category": "AI Context"
+      },
+      {
+        "command": "aiContext.loadContext",
+        "title": "AI: Load Context",
+        "category": "AI Context"
+      },
+      {
+        "command": "aiContext.resumeAI",
+        "title": "AI: Resume AI Chat",
+        "category": "AI Context"
+      },
+      {
+        "command": "aiContext.showPanel",
+        "title": "AI: Open Context Panel",
+        "category": "AI Context"
+      },
+      {
+        "command": "aiContext.addTask",
+        "title": "AI: Add Task",
+        "category": "AI Context"
+      },
+      {
+        "command": "aiContext.editProject",
+        "title": "AI: Edit Project Info",
+        "category": "AI Context"
+      },
+      {
+        "command": "aiContext.saveCursorChat",
+        "title": "AI: Save Cursor Chat",
+        "category": "AI Context"
+      },
+      {
+        "command": "aiContext.summarizeChat",
+        "title": "AI: Summarize This Chat",
+        "category": "AI Context"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "aiContextSidebar",
+          "title": "AI Context",
+          "icon": "media/sidebar-icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "aiContextSidebar": [
+        {
+          "type": "webview",
+          "id": "aiContextPanel",
+          "name": "Project Memory"
+        }
+      ]
+    },
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "aiContext.init"
+        },
+        {
+          "command": "aiContext.saveSession"
+        },
+        {
+          "command": "aiContext.loadContext"
+        },
+        {
+          "command": "aiContext.resumeAI"
+        },
+        {
+          "command": "aiContext.addTask"
+        },
+        {
+          "command": "aiContext.editProject"
+        },
+        {
+          "command": "aiContext.saveCursorChat"
+        },
+        {
+          "command": "aiContext.summarizeChat"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "AI Context",
+      "properties": {
+        "aiContext.autoInit": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically initialize .ai-context on workspace open"
+        },
+        "aiContext.autoTrackFiles": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically track recently modified files"
+        },
+        "aiContext.maxRecentFiles": {
+          "type": "number",
+          "default": 10,
+          "description": "Maximum number of recent files to track"
+        },
+        "aiContext.chatTarget": {
+          "type": "string",
+          "enum": [
+            "cursor",
+            "chatgpt",
+            "claude",
+            "custom"
+          ],
+          "default": "chatgpt",
+          "description": "Which AI chat to open when resuming"
+        },
+        "aiContext.customChatUrl": {
+          "type": "string",
+          "default": "",
+          "description": "Custom URL to open when chatTarget is 'custom'"
+        },
+        "aiContext.autoUpdate": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically update AI context after every Cursor chat — no manual commands needed"
+        },
+        "aiContext.openaiApiKey": {
+          "type": "string",
+          "default": "",
+          "description": "OpenAI API key for AI-powered chat summarization (optional — local extraction used if not set)"
+        },
+        "aiContext.summarizeModel": {
+          "type": "string",
+          "default": "gpt-4o-mini",
+          "description": "OpenAI model to use for chat summarization"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile",
+    "lint": "eslint src --ext ts",
+    "test": "node ./out/test/runTest.js",
+    "package": "vsce package",
+    "publish": "vsce publish"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.85.0",
+    "@types/node": "^20.0.0",
+    "@typescript-eslint/eslint-plugin": "^6.0.0",
+    "@typescript-eslint/parser": "^6.0.0",
+    "eslint": "^8.0.0",
+    "typescript": "^5.3.0",
+    "@vscode/vsce": "^2.22.0"
+  }
+}
