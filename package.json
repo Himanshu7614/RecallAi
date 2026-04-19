@@ -1,13 +1,13 @@
 {
-  "name": "ai-context-extension",
-  "displayName": "AI Context — Persistent Project Memory",
-  "description": "Automatically creates and manages structured AI context for your project. Resume any AI chat session without losing progress.",
+  "name": "recallai",
+  "displayName": "RecallAI — Persistent Memory for AI Coding Sessions",
+  "description": "RecallAI gives every new Cursor/VS Code AI chat instant knowledge of your full project — stack, tasks, git changes, decisions, session history. Zero commands. Zero copy-paste. Fully automatic.",
   "version": "1.0.0",
-  "publisher": "your-publisher-name",
+  "publisher": "himanshu7614",
   "icon": "media/icon.png",
   "repository": {
     "type": "git",
-    "url": "https://github.com/your-username/ai-context-extension"
+    "url": "https://github.com/Himanshu7614/RecallAi"
   },
   "engines": {
     "vscode": "^1.85.0"
