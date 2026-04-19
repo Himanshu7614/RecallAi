@@ -2,7 +2,7 @@
   "name": "recallai",
   "displayName": "RecallAI — Persistent Memory for AI Coding Sessions",
   "description": "RecallAI gives every new Cursor/VS Code AI chat instant knowledge of your full project — stack, tasks, git changes, decisions, session history. Zero commands. Zero copy-paste. Fully automatic.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "publisher": "himanshu7614",
   "icon": "media/icon.png",
   "repository": {
