@@ -67,7 +67,7 @@ You should see:
   AI: Save Session
   AI: Summarize This Chat
   AI: Load Context
-  AI: Resume AI Chat
+  AI: AI Chat
 ```
 
 ---
@@ -101,7 +101,7 @@ Cmd+Shift+P → "AI: Edit Project Info"
 
 | Field | Example |
 |---|---|
-| Project name | Jain Online Website |
+| Project name |  Website |
 | Tech stack | Next.js, TypeScript, Strapi |
 | Project goal | University website with dynamic programs |
 | Current focus | Fix mobile navbar dropdown bug |
@@ -126,13 +126,13 @@ Option 2: Cmd+Shift+P → "AI: Open Context Panel"
 │ ⚡ AI Context — Project Memory        │
 │ ● Auto-updating after every chat     │  ← live status
 ├──────────────────────────────────────┤
-│ Jain Online Website                  │
+│  Website                             │
 │ Stack: Next.js, TypeScript, Strapi   │
 │ 🎯 Fix mobile navbar bug             │
 ├──────────────────────────────────────┤
 │  ✏️ Edit Info    💾 Save Session     │
 │          📋 Copy Context             │
-│    🚀 Resume AI Chat                 │
+│    🚀 AI Chat                         │
 │    🧠 Summarize This Chat            │
 │    💾 Quick Save Session             │
 ├──────────────────────────────────────┤
@@ -234,7 +234,7 @@ Next chat → full context already there
 | `AI: Summarize This Chat` | Force-save current chat now | If auto-update missed something |
 | `AI: Save Session` | Save a manual summary | Fallback if auto doesn't work |
 | `AI: Load Context` | Copy full context to clipboard | For ChatGPT / Claude |
-| `AI: Resume AI Chat` | Copy context + open AI browser | For non-Cursor AI tools |
+| `AI: AI Chat` | Copy context + open AI browser | For non-Cursor AI tools |
 | `AI: Init Context` | Re-create `.ai-context/` manually | If folder was deleted |
 
 ---
@@ -246,7 +246,7 @@ Cursor reads `.cursor/rules/ai-context.mdc` automatically. The AI sees:
 ```markdown
 # Project Memory
 
-**Project:** Jain Online Website
+**Project:** Website
 **Stack:** Next.js, TypeScript, Strapi
 **Goal:** University website with dynamic program pages
 **Current focus:** Optimise API performance
